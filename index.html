@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Stock Market Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#0f172a;color:white;font-family:Arial;padding:15px}
+h1{text-align:center}
+input{width:100%;padding:12px;border-radius:8px;border:none;margin:10px 0;font-size:16px}
+.card{background:#1e293b;padding:15px;border-radius:12px;margin:10px 0;display:flex;justify-content:space-between}
+.green{color:#22c55e}.red{color:#ef4444}
+button{background:#22c55e;color:white;border:none;padding:10px 15px;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>📈 Stock Market Dashboard</h1>
+<input id="search" placeholder="Search stock... Eg: Reliance" onkeyup="filterStocks()">
+<div id="list"></div>
+
+<script>
+let stocks=[
+{name:"Reliance",price:2980,change:1.25},
+{name:"TCS",price:4020,change:-0.80},
+{name:"Infosys",price:1850,change:0.95},
+{name:"HDFC Bank",price:1650,change:0.45},
+{name:"Tata Motors",price:980,change:2.10},
+{name:"Nifty 50",price:24500,change:0.60},
+{name:"Sensex",price:80500,change:0.75}
+];
+function show(data){
+let html="";
+data.forEach(s=>{
+let cls=s.change>=0?"green":"red";
+html+=`<div class="card"><div><b>${s.name}</b><br>₹ ${s.price}</div><div class="${cls}">${s.change}%</div></div>`;
+});
+document.getElementById("list").innerHTML=html;
+}
+function filterStocks(){
+let v=document.getElementById("search").value.toLowerCase();
+show(stocks.filter(s=>s.name.toLowerCase().includes(v)));
+}
+show(stocks);
+// Live la anipinchadaniki prathi 3 sec ki price marchutundi
+setInterval(()=>{
+stocks.forEach(s=>{ s.price=(s.price + (Math.random()-0.5)*5).toFixed(2); });
+filterStocks();
+},3000);
+</script>
+</body>
+</html>
